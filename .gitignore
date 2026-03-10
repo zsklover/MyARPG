@@ -1,0 +1,28 @@
+content/RawContent/Binaries/Intermediate/Saved/DerivedDataCache/DerivedDataCacheBackup/.vs/.sln EOF
+
+# 1. 用 Git Bash 创建 .gitignore 文件（也可以手动在项目根目录新建文本文档，改名为 .gitignore）
+#    下面的命令会把完整的忽略规则写入 .gitignore，直接复制执行即可
+cat > .gitignore << EOF
+# UE5 核心忽略（不提交资产和生成文件）
+Content/
+RawContent/
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+DerivedDataCacheBackup/
+
+# IDE 和系统文件
+.vs/
+.idea/
+.vscode/
+*.sln
+*.vcxproj
+*.xcodeproj
+.DS_Store
+Thumbs.db
+
+# 日志和临时文件
+*.log
+*.tmp
+*.bak
