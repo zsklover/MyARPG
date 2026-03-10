@@ -32,7 +32,7 @@ UHeroCombatComponent* URPGHeroGameplayAbility::GetHeroCombatComponentFromActorIn
     return GetHeroCharacterFromActorInfo()->GetHeroCombatComponent();
 }
 
-FGameplayEffectSpecHandle URPGHeroGameplayAbility::MakeHeroDamageEffectSpecHandle(TSubclassOf<UGameplayEffect> EffectClass, float InWeaponBaseDamage, FGameplayTag InCurrentAttackTypeTag, int32 InCurrentComboCount)
+FGameplayEffectSpecHandle URPGHeroGameplayAbility::MakeHeroDamageEffectSpecHandle(TSubclassOf<UGameplayEffect> EffectClass, float InWeaponBaseDamage, FGameplayTag InCurrentAttackTypeTag, int32 InUsedComboCount)
 {
     check(EffectClass);
 
@@ -48,7 +48,7 @@ FGameplayEffectSpecHandle URPGHeroGameplayAbility::MakeHeroDamageEffectSpecHandl
     
     if (InCurrentAttackTypeTag.IsValid())
     {
-        EffectSpecHandle.Data->SetSetByCallerMagnitude(InCurrentAttackTypeTag,InCurrentComboCount);
+        EffectSpecHandle.Data->SetSetByCallerMagnitude(InCurrentAttackTypeTag, InUsedComboCount);
     }
 
     return EffectSpecHandle;

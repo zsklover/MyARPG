@@ -3,7 +3,8 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Abilities/GameplayAbility.h"
-#include <AbilitySystem/RPGAbilitySystemComponent.h>
+#include "AbilitySystem/RPGAbilitySystemComponent.h"
+#include "RPGEnumTypes.h"
 #include "RPGGameplayAbility.generated.h"
 
 class URPGAbilitySystemComponent;
@@ -37,6 +38,12 @@ protected:
 	UPawnCombatComponentBase* GetPawnCombatComponentFromActorInfo() const;
 
 	UFUNCTION(BlueprintPure, Category = "RPG|Ability")
-	URPGAbilitySystemComponent* GetURPGAbilitySystemComponentActorInfo() const;
+	URPGAbilitySystemComponent* GetURPGAbilitySystemComponentFromActorInfo() const;
+
+	FActiveGameplayEffectHandle NativeApplyEffectSpecHandleToTarget(AActor* TargetActor, const FGameplayEffectSpecHandle& InSpecHandle);
+
+	UFUNCTION(BlueprintCallable, Category = "RPG|Ability", meta = (DisplayName = "Apply Gameplay Effect Spec Handle To Target Actor", ExpandEnumAsExecs = "OutSuccessType"))
+	FActiveGameplayEffectHandle BP_ApplyEffectSpecHandleToTarget(AActor* TargetActor, const FGameplayEffectSpecHandle& InSpecHandle, ERPGSuccessType& OutSuccessType);
+
 
 };

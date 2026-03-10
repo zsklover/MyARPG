@@ -12,6 +12,16 @@ ARPGHeroWeapon* UHeroCombatComponent::GetHeroCarriedWeaponByTag(FGameplayTag InW
     
 }
 
+ARPGHeroWeapon* UHeroCombatComponent::GetHeroCurrentEquippedWeapon() const
+{
+    return Cast<ARPGHeroWeapon>(GetCharacterCurrentEquippedWeapon());
+}
+
+float UHeroCombatComponent::GetHeroCurrentWeaponBaseDamage(float Inlevel) const
+{
+    return GetHeroCurrentEquippedWeapon()->HeroWeaponData.WeaponBaseDamage.GetValueAtLevel(Inlevel);
+}
+
 void UHeroCombatComponent::OnHitTarget(AActor* HitActor)
 {
     if(OverlappedActors.Contains(HitActor))

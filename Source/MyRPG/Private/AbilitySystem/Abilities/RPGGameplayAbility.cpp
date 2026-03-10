@@ -2,7 +2,11 @@
 
 
 #include "AbilitySystem/Abilities/RPGGameplayAbility.h"
+#include "AbilitySystem/RPGAbilitySystemComponent.h"
 #include "Components/Combat/PawnCombatComponentBase.h"
+#include "AbilitySystemBlueprintLibrary.h"
+#include "RPGFunctionLibrary.h"
+#include "Tags/RPGPlayTags.h"
 
 void URPGGameplayAbility::OnGiveAbility(const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilitySpec& Spec)
 {
@@ -38,8 +42,27 @@ UPawnCombatComponentBase* URPGGameplayAbility::GetPawnCombatComponentFromActorIn
 
 }
 
-URPGAbilitySystemComponent* URPGGameplayAbility::GetURPGAbilitySystemComponentActorInfo() const
+URPGAbilitySystemComponent* URPGGameplayAbility::GetURPGAbilitySystemComponentFromActorInfo() const
 {
 	return Cast<URPGAbilitySystemComponent>(CurrentActorInfo->AbilitySystemComponent);
 
+}
+
+FActiveGameplayEffectHandle URPGGameplayAbility::NativeApplyEffectSpecHandleToTarget(AActor* TargetActor, const FGameplayEffectSpecHandle& InSpecHandle)
+{
+	UAbilitySystemComponent* TargetASC =  UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(TargetActor);
+
+	check(TargetASC && InSpecHandle.IsValid());
+	return GetURPGAbilitySystemComponentFromActorInfo()->ApplyGameplayEffectSpecToTarget
+	(*InSpecHandle.Data, TargetASC);
+	
+}
+
+FActiveGameplayEffectHandle URPGGameplayAbility::BP_ApplyEffectSpecHandleToTarget(AActor* TargetActor, const FGameplayEffectSpecHandle& InSpecHandle, ERPGSuccessType& OutSuccessType)
+{
+	FActiveGameplayEffectHandle ActiveGameplayEffectHandle = NativeApplyEffectSpecHandleToTarget(TargetActor, InSpecHandle);
+
+	OutSuccessType = ActiveGameplayEffectHandle.WasSuccessfullyApplied() ? ERPGSuccessType::Successful : ERPGSuccessType::Failed;
+
+	return ActiveGameplayEffectHandle;
 }
