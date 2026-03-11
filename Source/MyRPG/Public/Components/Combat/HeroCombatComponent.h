@@ -19,6 +19,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "RPG|Combat")
 	ARPGHeroWeapon* GetHeroCarriedWeaponByTag(FGameplayTag InWeaponTag) const;
 
+	UFUNCTION(BlueprintCallable, Category = "RPG|Combat")
+	ARPGHeroWeapon* GetHeroCurrentEquippedWeapon() const;
+
+	UFUNCTION(BlueprintCallable, Category = "RPG|Combat")
+	float GetHeroCurrentWeaponBaseDamage(float Inlevel) const;
+
 	virtual void OnHitTarget(AActor* HitActor) override;
 	virtual void OnPulledFromTarget(AActor* InteractedActor) override;
 };
