@@ -13,7 +13,6 @@
 #include "AbilitySystem/RPGAbilitySystemComponent.h"
 #include "DataAssets/StartUpData/DataAsset_StartUpDataBase.h"
 #include "Weapons/RPGWeaponBase.h"
-#include "DataAssets/StartUpData/DataAsset_StartUpDataBase.h"
 #include "Components/Combat/HeroCombatComponent.h"
 #include "GameplayTagContainer.h"
 
@@ -97,6 +96,7 @@ void ARPGHeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 void ARPGHeroCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	/*
 	// 这里写逻辑
 	// Spawn 并附加武器（如果 DefaultWeaponClass 被设置过）
 	if (!DefaultWeaponClass.IsNull())
@@ -116,12 +116,12 @@ void ARPGHeroCharacter::BeginPlay()
 			// Spawn 后的处理（替换你现有的 spawn-attch 片段）
 			if (EquippedWeapon)
 			{
-				const FName SocketName(TEXT("WeaponSocket"));
+				const FName SocketName(TEXT("WeaponRightHandSocket"));
 
 				// 检查 socket 是否存在，便于定位问题
 				if (!GetMesh()->DoesSocketExist(SocketName))
 				{
-					UE_LOG(LogTemp, Warning, TEXT("WeaponSocket does not exist on mesh!"));
+					UE_LOG(LogTemp, Warning, TEXT("WeaponRightHandSocket does not exist on mesh!"));
 				}
 
 				// 附加到骨骼（使用 SnapToTargetNotIncludingScale 更常用）
@@ -147,7 +147,7 @@ void ARPGHeroCharacter::BeginPlay()
 			}
 
 		}
-	}
+	}*/
 }
 
 void ARPGHeroCharacter::Input_Move(const FInputActionValue& InputActionValue)

@@ -14,16 +14,16 @@ ARPGCharacter::ARPGCharacter()
 
 	GetMesh()->bReceivesDecals = false;
 
-	RPGAbilitySystemComponent = CreateDefaultSubobject<URPGAbilitySystemComponent>(TEXT("WarriorAbilitySystemComponent"));
+	RPGAbilitySystemComponent = CreateDefaultSubobject<URPGAbilitySystemComponent>(TEXT("RPGAbilitySystemComponent"));
 
-	RPGAttributeSet = CreateDefaultSubobject<URPGAttributeSet>(TEXT("WarriorAttributeSet"));
+	RPGAttributeSet = CreateDefaultSubobject<URPGAttributeSet>(TEXT("RPGAttributeSet"));
 
 
 }
 
 UAbilitySystemComponent* ARPGCharacter::GetAbilitySystemComponent() const
 {
-	return GetWarriorAbilitySystemComponent();
+	return GetRPGSystemComponent();
 }
 
 UPawnCombatComponentBase* ARPGCharacter::GetPawnCombatComponent() const

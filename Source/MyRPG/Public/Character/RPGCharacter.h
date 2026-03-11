@@ -42,7 +42,7 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "CharacterData")
 	TSoftObjectPtr<UDataAsset_StartUpDataBase>CharacterStartUpData;
 public:
-	FORCEINLINE URPGAbilitySystemComponent* GetWarriorAbilitySystemComponent() const { return RPGAbilitySystemComponent; }
+	FORCEINLINE URPGAbilitySystemComponent* GetRPGSystemComponent() const { return RPGAbilitySystemComponent; }
 
 	FORCEINLINE URPGAttributeSet* GetWarriorAttributeSet() const { return RPGAttributeSet; }
 

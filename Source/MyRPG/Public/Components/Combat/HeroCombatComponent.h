@@ -23,7 +23,7 @@ public:
 	ARPGHeroWeapon* GetHeroCurrentEquippedWeapon() const;
 
 	UFUNCTION(BlueprintCallable, Category = "RPG|Combat")
-	float GetHeroCurrentWeaponBaseDamage(float Inlevel) const;
+	float GetHeroCurrentEquippWeaponDamageAtLevel(float Inlevel) const;
 
 	virtual void OnHitTarget(AActor* HitActor) override;
 	virtual void OnPulledFromTarget(AActor* InteractedActor) override;

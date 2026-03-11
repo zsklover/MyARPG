@@ -25,10 +25,6 @@ public:
     FOnWeaponHitTargetDelegate OnWeaponHitTarget;
     FOnWeaponHitTargetDelegate OnWeaponPulledFromTarget;
 
-    // 根节点（空 Scene component）
-    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
-    USceneComponent* WeaponRoot;
-
     // 让其他类能访问 mesh（或提供 getter）
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
     UStaticMeshComponent* WeaponMesh;

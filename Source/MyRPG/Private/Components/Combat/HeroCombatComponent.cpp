@@ -17,26 +17,43 @@ ARPGHeroWeapon* UHeroCombatComponent::GetHeroCurrentEquippedWeapon() const
     return Cast<ARPGHeroWeapon>(GetCharacterCurrentEquippedWeapon());
 }
 
-float UHeroCombatComponent::GetHeroCurrentWeaponBaseDamage(float Inlevel) const
+float UHeroCombatComponent::GetHeroCurrentEquippWeaponDamageAtLevel(float Inlevel) const
 {
     return GetHeroCurrentEquippedWeapon()->HeroWeaponData.WeaponBaseDamage.GetValueAtLevel(Inlevel);
 }
 
 void UHeroCombatComponent::OnHitTarget(AActor* HitActor)
 {
-    if(OverlappedActors.Contains(HitActor))
-    {
-        return;
-    }
-    OverlappedActors.AddUnique(HitActor);
+	if (OverlappedActors.Contains(HitActor))
+	{
+		return;
+	}
 
-    FGameplayEventData Data;
-    Data.Instigator = GetOwningPawn();
-    Data.Target = HitActor;
+	OverlappedActors.AddUnique(HitActor);
 
-    UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(GetOwningPawn(), RPGGameplayTags::Shared_Event_MeleeHit, Data);
+	FGameplayEventData Data;
+	Data.Instigator = GetOwningPawn();
+	Data.Target = HitActor;
+
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+		GetOwningPawn(),
+		RPGGameplayTags::Shared_Event_MeleeHit,
+		Data
+	);
+
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+		GetOwningPawn(),
+		RPGGameplayTags::Player_Event_HitPause,
+		FGameplayEventData()
+	);
 }
 
 void UHeroCombatComponent::OnPulledFromTarget(AActor* InteractedActor)
 {
+    UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+        GetOwningPawn(),
+        RPGGameplayTags::Player_Event_HitPause,
+        FGameplayEventData()
+    );
+
 }
